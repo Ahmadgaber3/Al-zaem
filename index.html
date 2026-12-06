@@ -62,7 +62,7 @@
         }
         
         .home-header {
-            background: var(--header-bg); padding: 25px 15px 20px 15px; text-align: center; 
+            background: var(--header-bg); padding: 15px 15px 10px 15px; text-align: center; 
             box-shadow: 0 4px 15px var(--card-shadow); position: relative; z-index: 10;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             border-bottom: 2px solid var(--border-color);
@@ -73,9 +73,9 @@
         }
 
         .home-logo {
-            width: 100px; height: 100px; border-radius: 24px; object-fit: cover;
+            width: 120px; height: 120px; border-radius: 24px; object-fit: cover;
             border: 3px solid var(--accent); padding: 3px; background: var(--white);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.1); margin-bottom: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1); margin-bottom: 10px;
         }
         
         .home-title { font-size: 1.6rem; font-weight: 900; color: var(--accent); line-height: 1.2; margin-bottom: 4px;}
@@ -83,29 +83,37 @@
 
         .home-grid {
             display: grid; grid-template-columns: repeat(3, 1fr);
-            gap: 12px; padding: 20px 15px;
+            gap: 12px; padding: 15px;
         }
         
+        /* تعديل شكل الكارت عشان الصورة تملاه */
         .home-category-card {
-            background: var(--white); border: 1.5px solid var(--border-color);
-            border-radius: 18px; padding: 10px 5px; text-align: center;
-            box-shadow: 0 4px 10px var(--card-shadow); cursor: pointer;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            aspect-ratio: 1 / 1; transition: all 0.2s ease; position: relative; overflow: hidden;
+            position: relative; border-radius: 18px; overflow: hidden;
+            aspect-ratio: 1 / 1; box-shadow: 0 4px 10px var(--card-shadow);
+            cursor: pointer; border: 1.5px solid var(--border-color);
+            transition: transform 0.2s ease; background: var(--white);
         }
         .home-category-card:active { transform: scale(0.95); border-color: var(--accent); }
-        .home-category-card::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
-            background: var(--accent);
-        }
         
         .home-cat-img {
-            width: 70%; height: 70%; object-fit: contain; margin-bottom: 5px;
-            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;
         }
         
-        .cat-emoji { font-size: 2.8rem; margin-bottom: 5px; line-height: 1; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.1)); }
-        .cat-name { font-weight: 800; font-size: 0.8rem; color: var(--main-text); line-height: 1.3; padding: 0 2px;}
+        .cat-emoji {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            font-size: 3.5rem; z-index: 1; line-height: 1;
+        }
+        
+        .cat-name {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--main-text); font-weight: 900; font-size: 0.85rem;
+            padding: 8px 4px; text-align: center; z-index: 2;
+            border-top: 1px solid var(--border-color); backdrop-filter: blur(4px);
+        }
+        body.dark-mode .cat-name {
+            background: rgba(26, 30, 36, 0.92); color: var(--main-text);
+        }
         
         /* ---------------- شاشة التطبيق الأساسية (الأصناف) ---------------- */
         #appScreen { display: none; }
@@ -151,10 +159,11 @@
         }
         
         .app-back-btn {
-            width: 40px; height: 40px; background: var(--bg); border-radius: 12px;
+            background: var(--bg); border-radius: 12px;
             display: flex; align-items: center; justify-content: center; cursor: pointer;
-            font-size: 1.2rem; border: 1px solid var(--border-color); color: var(--main-text);
+            border: 1px solid var(--border-color); color: var(--main-text);
             box-shadow: 0 2px 6px var(--card-shadow); transition: transform 0.15s ease;
+            width: auto; padding: 0 12px; gap: 5px; font-size: 0.85rem; font-weight: 800; height: 40px;
         }
         .app-back-btn:active { transform: scale(0.92); }
 
@@ -254,6 +263,33 @@
         .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); z-index: 2000; display: none; justify-content: center; align-items: flex-end; }
         .modal-content { background: var(--white); width: 100%; max-width: 500px; padding: 25px; border-radius: 30px 30px 0 0; max-height: 90vh; overflow-y: auto; color: var(--main-text); animation: smoothSlideUp 0.2s ease-out; }
         @keyframes smoothSlideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+        /* رسالة إضافة السلة */
+        .cart-toast-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);
+            z-index: 9000; display: none; justify-content: center; align-items: center;
+            opacity: 0; transition: opacity 0.2s ease;
+        }
+        .cart-toast-modal.show {
+            display: flex; opacity: 1;
+        }
+        .cart-toast-card {
+            background: #ffffff; border-radius: 24px; padding: 30px 40px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            transform: scale(0.9); transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .cart-toast-modal.show .cart-toast-card {
+            transform: scale(1);
+        }
+        .cart-toast-icon {
+            width: 70px; height: 70px; border: 2.5px solid #4CAF50; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; margin-bottom: 15px;
+            background: #f1f8e9;
+        }
+        .cart-toast-icon svg { width: 40px; height: 40px; fill: #4CAF50; }
+        .cart-toast-text { font-size: 1.2rem; font-weight: 900; color: #1a1a1a; }
 
         .cart-item-card { display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--bg); border-radius: 18px; margin-bottom: 10px; border: 1px solid var(--border-color); }
         .cart-item-img { width: 50px; height: 50px; border-radius: 12px; object-fit: cover; }
@@ -423,7 +459,10 @@
     <!-- شاشة الأصناف (مبسطة) -->
     <div id="appScreen">
         <header class="app-header">
-            <button class="app-back-btn" onclick="goHome()" title="الرجوع للأقسام">🔙</button>
+            <button class="app-back-btn" onclick="goHome()" title="رجوع للقائمة">
+                <span>🔙</span>
+                <span>رجوع للقائمة</span>
+            </button>
             <div class="app-header-title" id="currentCategoryTitle">القسم</div>
             <div class="app-header-actions">
                 <button class="client-header-chat-btn" id="clientHeaderChatBtn" onclick="openClientHeaderChat()" title="متابعة شات الأوردر">
@@ -437,6 +476,18 @@
         </header>
 
         <div id="menuList" class="menu-list"></div>
+    </div>
+
+    <!-- رسالة إضافة السلة -->
+    <div class="cart-toast-modal" id="cartToast">
+        <div class="cart-toast-card">
+            <div class="cart-toast-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                </svg>
+            </div>
+            <div class="cart-toast-text">تمت الإضافة للسلة بنجاح!</div>
+        </div>
     </div>
 
     <div class="success-modal" id="successModal">
@@ -811,7 +862,6 @@
         
         const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7ghMQT5iA9shV9Fdyo2-7gK9QHYAbvh9R9PSbeRUXWueF_JGZy4B43oI9mXSzN8BOinqibQmbQCe5/pub?output=csv"; 
 
-        // ✅ قاموس أسماء الصور بالإنجليزي لكل قسم
         const categoryImagesMap = {
             "بيتزا الشرقى": "pizza_sharky",
             "فطائر حادقة": "fater_savory",
@@ -1033,14 +1083,12 @@
                                      .replace(/^\s*-\s*/, '')
                                      .trim();
 
-                    // ✅ هنا التعديل: بنشوف الأول لو القسم ليه صورة في القاموس، بناخدها لكل الأصناف
                     const catEngName = categoryImagesMap[category];
                     let finalImg = `${IMAGES_PATH}default.jpg`;
 
                     if (catEngName) {
                         finalImg = `${IMAGES_PATH}${catEngName}.jpg`;
                     } else {
-                        // لو القسم مش موجود في القاموس، بنرجع للطريقة القديمة (اسم الصورة من الشيت أو اسم الصنف)
                         let cleanImageName = imageNameCol || name;
                         cleanImageName = cleanImageName.replace(/^\.\/images\//, '').replace(/^images\//, '');
                         cleanImageName = cleanImageName.replace(/\.(png|jpeg|webp|jpg)$/i, '');
@@ -1079,7 +1127,7 @@
                         category: category,
                         name: name,
                         desc: descRaw,
-                        img: finalImg, // بنحط الصورة النهائية هنا
+                        img: finalImg,
                         price: defaultPrice,
                         variants: variants.length > 0 ? variants : null
                     });
@@ -1171,7 +1219,7 @@
                 
                 return `
                     <div class="home-category-card" onclick="openCategory('${safeCat}')">
-                        <img src="${imgPath}" class="home-cat-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <img src="${imgPath}" class="home-cat-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="cat-emoji" style="display: none;">${emoji}</div>
                         <div class="cat-name">${cat}</div>
                     </div>
@@ -1633,11 +1681,24 @@
             addToCart(e, btn, finalName, img, currentPrice, category);
         }
 
+        // ✅ إضافة دالة إظهار رسالة السلة
+        function showCartToast() {
+            const toast = document.getElementById('cartToast');
+            if (!toast) return;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 1500); // ثانية ونص
+        }
+
         function addToCart(e, btn, name, img, price, category) {
             let numericPrice = parseFloat(price) || 0;
             
             cart.push({name: name, price: numericPrice, displayPrice: price, img: img, category: category || ''});
             
+            // ✅ استدعاء الرسالة هنا
+            showCartToast();
+
             btn.innerHTML = '✓ تم الطلب'; 
             btn.classList.add('added');
             setTimeout(() => { 
