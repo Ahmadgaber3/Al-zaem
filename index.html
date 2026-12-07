@@ -89,36 +89,41 @@
             gap: 12px; padding: 15px 10px;
         }
         
+        /* ✅ تعديل شكل الكارت ليكون صورة كاملة واسم تحتها */
         .home-category-card {
-            position: relative; border-radius: 16px; overflow: hidden;
-            aspect-ratio: 4 / 5;
+            border-radius: 16px; overflow: hidden;
+            display: flex; flex-direction: column;
             box-shadow: 0 4px 10px var(--card-shadow);
             cursor: pointer; border: 1.5px solid var(--border-color);
             transition: transform 0.2s ease; background: var(--white);
+            height: 145px; /* طول ثابت للكارت */
         }
         .home-category-card:active { transform: scale(0.95); border-color: var(--accent); }
         
+        .home-cat-img-wrapper {
+            flex: 1; /* تاخد كل المساحة المتاحة فوق */
+            width: 100%; overflow: hidden; position: relative; background: #e0e0e0;
+        }
+        
         .home-cat-img {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;
         }
         
         .cat-emoji {
             position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            font-size: 3.5rem; z-index: 1; line-height: 1;
+            font-size: 2.5rem; z-index: 1; line-height: 1;
         }
         
-        /* ✅ تعديل اسم القسم عشان ميخدش نقاط ويكون في النص */
         .cat-name {
-            position: absolute; bottom: 0; left: 0; width: 100%;
-            background: rgba(255, 255, 255, 0.95);
+            width: 100%; background: var(--white);
             color: var(--main-text); font-weight: 900; font-size: 0.8rem;
             padding: 6px 4px; text-align: center; z-index: 2;
-            border-top: 1px solid var(--border-color); backdrop-filter: blur(4px);
             display: flex; align-items: center; justify-content: center;
-            min-height: 40px; line-height: 1.2;
+            height: 42px; /* مساحة ثابتة للاسم */
+            line-height: 1.2;
         }
         body.dark-mode .cat-name {
-            background: rgba(26, 30, 36, 0.95); color: var(--main-text);
+            background: var(--white); color: var(--main-text);
         }
         
         /* ---------------- شاشة التطبيق الأساسية (الأصناف) ---------------- */
@@ -157,11 +162,12 @@
         
         .splash-hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
 
-        /* ✅ إعادة تنظيم هيدر الأصناف */
+        /* ✅ إعادة تنظيم هيدر الأصناف بشكل يضمن التوسيط التام */
         .app-header { 
             background: var(--header-bg); position: sticky; top: 0; z-index: 1000; 
-            box-shadow: 0 2px 10px var(--card-shadow); display: flex; align-items: center; 
-            justify-content: space-between; padding: 10px 15px; height: 60px;
+            box-shadow: 0 2px 10px var(--card-shadow); 
+            display: grid; grid-template-columns: auto 1fr auto; /* 3 أعمدة: يمين، نص، شمال */
+            align-items: center; padding: 10px 15px; height: 60px;
         }
         
         .app-back-btn {
@@ -170,17 +176,19 @@
             border: 1px solid var(--border-color); color: var(--main-text);
             box-shadow: 0 2px 6px var(--card-shadow); transition: transform 0.15s ease;
             padding: 0 10px; gap: 4px; font-size: 0.8rem; font-weight: 800; height: 36px;
-            flex-shrink: 0;
+            grid-column: 1; /* يبقى على اليمين في RTL */
         }
         .app-back-btn:active { transform: scale(0.92); }
 
         .app-header-title {
+            grid-column: 2; /* في النص */
             font-size: 1.15rem; font-weight: 900; color: var(--accent); text-align: center;
-            flex: 1; margin: 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
 
         .app-header-actions {
-            display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+            grid-column: 3; /* على الشمال */
+            display: flex; align-items: center; gap: 8px;
         }
 
         .cart-trigger { 
@@ -468,6 +476,13 @@
     <!-- شاشة الأصناف (مبسطة) -->
     <div id="appScreen">
         <header class="app-header">
+            <button class="app-back-btn" onclick="goHome()" title="رجوع للقائمة">
+                <span>🔙</span>
+                <span>رجوع</span>
+            </button>
+            
+            <div class="app-header-title" id="currentCategoryTitle">القسم</div>
+            
             <div class="app-header-actions">
                 <div class="cart-trigger" onclick="toggleCart(true)" id="cartBtn" title="عربة الطلبات">
                     <span class="badge" id="cartBadge">0</span>
@@ -477,11 +492,6 @@
                     💬
                 </button>
             </div>
-            <div class="app-header-title" id="currentCategoryTitle">القسم</div>
-            <button class="app-back-btn" onclick="goHome()" title="رجوع للقائمة">
-                <span>🔙</span>
-                <span>رجوع</span>
-            </button>
         </header>
 
         <div id="menuList" class="menu-list"></div>
@@ -1228,8 +1238,10 @@
                 
                 return `
                     <div class="home-category-card" onclick="openCategory('${safeCat}')">
-                        <img src="${imgPath}" class="home-cat-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="cat-emoji" style="display: none;">${emoji}</div>
+                        <div class="home-cat-img-wrapper">
+                            <img src="${imgPath}" class="home-cat-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="cat-emoji" style="display: none;">${emoji}</div>
+                        </div>
                         <div class="cat-name">${cat}</div>
                     </div>
                 `;
@@ -1690,14 +1702,13 @@
             addToCart(e, btn, finalName, img, currentPrice, category);
         }
 
-        // ✅ إضافة دالة إظهار رسالة السلة
         function showCartToast() {
             const toast = document.getElementById('cartToast');
             if (!toast) return;
             toast.classList.add('show');
             setTimeout(() => {
                 toast.classList.remove('show');
-            }, 1500); // ثانية ونص
+            }, 1500);
         }
 
         function addToCart(e, btn, name, img, price, category) {
@@ -1705,7 +1716,6 @@
             
             cart.push({name: name, price: numericPrice, displayPrice: price, img: img, category: category || ''});
             
-            // ✅ استدعاء الرسالة هنا
             showCartToast();
 
             btn.innerHTML = '✓ تم الطلب'; 
