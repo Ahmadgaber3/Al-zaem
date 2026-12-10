@@ -1,4 +1,4 @@
-const CACHE_NAME = 'elzaem-cache-v1';
+const CACHE_NAME = 'elzaem-cache-v2';
 const urlsToCache = [
   './',
   './index.html',

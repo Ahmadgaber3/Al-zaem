@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>الزعيم 2 | المنيو الرسمي</title>
     
-    <!-- ربط ملفات التطبيق (PWA) -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#d32f2f">
     
@@ -58,7 +57,7 @@
         #homeScreen {
             display: none;
             background: var(--bg); z-index: 100; overflow-y: auto;
-            padding-bottom: 80px; /* مساحة لزرار التثبيت */
+            padding-bottom: 80px; 
         }
         
         .home-header {
@@ -68,12 +67,8 @@
             border-bottom: 2px solid var(--border-color);
         }
 
-        .home-actions-right {
-            position: absolute; top: 20px; right: 15px; display: flex; gap: 8px;
-        }
-        .home-actions-left {
-            position: absolute; top: 20px; left: 15px; display: flex; gap: 8px;
-        }
+        .home-actions-right { position: absolute; top: 20px; right: 15px; display: flex; gap: 8px; }
+        .home-actions-left { position: absolute; top: 20px; left: 15px; display: flex; gap: 8px; }
 
         .home-logo {
             width: 110px; height: 110px; border-radius: 22px; object-fit: cover;
@@ -84,45 +79,26 @@
         .home-title { font-size: 1.6rem; font-weight: 900; color: var(--accent); line-height: 1.2; margin-bottom: 4px;}
         .home-subtitle { font-size: 0.95rem; font-weight: 700; color: var(--desc-text); }
 
-        .home-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr);
-            gap: 12px; padding: 15px 10px;
-        }
+        .home-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 15px 10px; }
         
-        /* كارت الأقسام */
         .home-category-card {
-            border-radius: 16px; overflow: hidden;
-            display: flex; flex-direction: column;
-            box-shadow: 0 4px 10px var(--card-shadow);
-            cursor: pointer; border: 1.5px solid var(--border-color);
-            transition: transform 0.2s ease; background: var(--white);
-            height: 145px;
+            border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+            box-shadow: 0 4px 10px var(--card-shadow); cursor: pointer; border: 1.5px solid var(--border-color);
+            transition: transform 0.2s ease; background: var(--white); height: 145px;
         }
         .home-category-card:active { transform: scale(0.95); border-color: var(--accent); }
         
-        .home-cat-img-wrapper {
-            flex: 1; width: 100%; overflow: hidden; position: relative; background: #e0e0e0;
-        }
-        
-        .home-cat-img {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;
-        }
-        
-        .cat-emoji {
-            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            font-size: 2.5rem; z-index: 1; line-height: 1;
-        }
+        .home-cat-img-wrapper { flex: 1; width: 100%; overflow: hidden; position: relative; background: #e0e0e0; }
+        .home-cat-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+        .cat-emoji { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2.5rem; z-index: 1; line-height: 1; }
         
         .cat-name {
-            width: 100%; background: var(--white);
-            color: var(--main-text); font-weight: 900; font-size: 0.8rem;
-            padding: 6px 4px; text-align: center; z-index: 2;
-            display: flex; align-items: center; justify-content: center;
+            width: 100%; background: var(--white); color: var(--main-text); font-weight: 900; font-size: 0.8rem;
+            padding: 6px 4px; text-align: center; z-index: 2; display: flex; align-items: center; justify-content: center;
             height: 42px; line-height: 1.2;
         }
         body.dark-mode .cat-name { background: var(--white); color: var(--main-text); }
         
-        /* زرار تثبيت التطبيق */
         .install-pwa-floating {
             position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
             background: var(--accent); color: #fff; padding: 12px 24px;
@@ -130,8 +106,7 @@
             display: none; align-items: center; justify-content: center; gap: 8px;
             box-shadow: 0 8px 25px rgba(211, 47, 47, 0.4); z-index: 2000;
             cursor: pointer; border: 2px solid #fff; transition: 0.2s;
-            animation: pulseInstall 2s infinite;
-            width: 90%; max-width: 300px;
+            animation: pulseInstall 2s infinite; width: 90%; max-width: 300px;
         }
         .install-pwa-floating:active { transform: translateX(-50%) scale(0.95); }
         @keyframes pulseInstall {
@@ -151,20 +126,10 @@
             padding: 0 20px 190px 20px; transition: 0.6s ease-out; filter: brightness(105%) contrast(100%);
         }
         
-        .loader-content { 
-            text-align: center; display: flex; flex-direction: column; align-items: center;
-            justify-content: center; width: 100%; max-width: 360px; padding: 0 15px;
-        }
+        .loader-content { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 360px; padding: 0 15px; }
 
-        .loading-bar { 
-            width: 100%; max-width: 260px; height: 8px; background: rgba(0, 0, 0, 0.15); 
-            margin: 0 auto 15px auto; border-radius: 10px; overflow: hidden; position: relative; 
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-        }
-        .loading-bar span { 
-            display: block; width: 0%; height: 100%; background: var(--accent); 
-            border-radius: 10px; transition: width 0.03s linear;
-        }
+        .loading-bar { width: 100%; max-width: 260px; height: 8px; background: rgba(0, 0, 0, 0.15); margin: 0 auto 15px auto; border-radius: 10px; overflow: hidden; position: relative; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+        .loading-bar span { display: block; width: 0%; height: 100%; background: var(--accent); border-radius: 10px; transition: width 0.03s linear; }
         
         .creative-counter {
             font-size: 1.2rem; font-weight: 900; color: #ffffff; background: rgba(0, 0, 0, 0.75);
@@ -176,34 +141,26 @@
         
         .splash-hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
 
-        /* هيدر الأصناف الصغير */
+        /* هيدر الأصناف */
         .app-header { 
             background: var(--header-bg); position: sticky; top: 0; z-index: 1000; 
             box-shadow: 0 2px 10px var(--card-shadow); 
-            display: grid; grid-template-columns: auto 1fr auto; 
-            align-items: center; padding: 10px 15px; height: 60px;
+            display: grid; grid-template-columns: auto 1fr auto; align-items: center; padding: 10px 15px; height: 60px;
         }
         
         .app-back-btn {
-            background: var(--bg); border-radius: 10px;
-            display: flex; align-items: center; justify-content: center; cursor: pointer;
-            border: 1px solid var(--border-color); color: var(--main-text);
-            box-shadow: 0 2px 6px var(--card-shadow); transition: transform 0.15s ease;
-            padding: 0 10px; gap: 4px; font-size: 0.8rem; font-weight: 800; height: 36px;
-            grid-column: 1;
+            background: var(--bg); border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+            border: 1px solid var(--border-color); color: var(--main-text); box-shadow: 0 2px 6px var(--card-shadow);
+            padding: 0 10px; gap: 4px; font-size: 0.8rem; font-weight: 800; height: 36px; grid-column: 1;
         }
         .app-back-btn:active { transform: scale(0.92); }
 
         .app-header-title {
-            grid-column: 2;
-            font-size: 1.15rem; font-weight: 900; color: var(--accent); text-align: center;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            grid-column: 2; font-size: 1rem; font-weight: 800; color: var(--accent); text-align: center;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 5px;
         }
 
-        .app-header-actions {
-            grid-column: 3;
-            display: flex; align-items: center; gap: 8px;
-        }
+        .app-header-actions { grid-column: 3; display: flex; align-items: center; gap: 8px; }
 
         .cart-trigger { 
             width: 38px; height: 38px; background: var(--bg); border-radius: 10px; 
@@ -268,17 +225,9 @@
         .branch-item strong { color: var(--accent); display: block; font-size: 1.1rem; margin-bottom: 5px; }
         .branch-address { font-size: 0.85rem; color: var(--desc-text); margin-bottom: 12px; font-weight: 700; }
         
-        .phones-grid {
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
-        }
-        .phone-item {
-            background: var(--white); border: 1px solid var(--border-color); 
-            padding: 6px; border-radius: 10px; font-size: 0.85rem; font-weight: 800;
-            color: var(--main-text); display: flex; align-items: center; justify-content: center; gap: 5px;
-        }
-        .phone-item:last-child:nth-child(odd) {
-            grid-column: span 2;
-        }
+        .phones-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .phone-item { background: var(--white); border: 1px solid var(--border-color); padding: 6px; border-radius: 10px; font-size: 0.85rem; font-weight: 800; color: var(--main-text); display: flex; align-items: center; justify-content: center; gap: 5px; }
+        .phone-item:last-child:nth-child(odd) { grid-column: span 2; }
         
         .complaints-box { background: rgba(211, 47, 47, 0.08); border: 1.5px dashed var(--accent); border-radius: 16px; padding: 12px; margin-bottom: 15px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
         .complaints-title { font-size: 0.88rem; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 5px; }
@@ -293,25 +242,11 @@
         .modal-content { background: var(--white); width: 100%; max-width: 500px; padding: 25px; border-radius: 30px 30px 0 0; max-height: 90vh; overflow-y: auto; color: var(--main-text); animation: smoothSlideUp 0.2s ease-out; }
         @keyframes smoothSlideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 
-        .cart-toast-modal {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);
-            z-index: 9000; display: none; justify-content: center; align-items: center;
-            opacity: 0; transition: opacity 0.2s ease;
-        }
+        .cart-toast-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); z-index: 9000; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.2s ease; }
         .cart-toast-modal.show { display: flex; opacity: 1; }
-        .cart-toast-card {
-            background: #ffffff; border-radius: 24px; padding: 30px 40px;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
-            transform: scale(0.9); transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
+        .cart-toast-card { background: #ffffff; border-radius: 24px; padding: 30px 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 15px 40px rgba(0,0,0,0.2); transform: scale(0.9); transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .cart-toast-modal.show .cart-toast-card { transform: scale(1); }
-        .cart-toast-icon {
-            width: 70px; height: 70px; border: 2.5px solid #4CAF50; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; margin-bottom: 15px;
-            background: #f1f8e9;
-        }
+        .cart-toast-icon { width: 70px; height: 70px; border: 2.5px solid #4CAF50; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; background: #f1f8e9; }
         .cart-toast-icon svg { width: 40px; height: 40px; fill: #4CAF50; }
         .cart-toast-text { font-size: 1.2rem; font-weight: 900; color: #1a1a1a; }
 
@@ -342,19 +277,27 @@
         .chic-area-sub { font-size: 0.75rem; color: var(--desc-text); font-weight: 600; }
         .chic-area-arrow { font-size: 0.85rem; color: var(--accent); font-weight: 900; }
 
-        .areas-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.72); z-index: 3500; display: none; justify-content: center; align-items: flex-end; }
-        .areas-sheet { background: #ffffff; width: 100%; max-width: 500px; border-radius: 28px 28px 0 0; padding: 20px 18px 25px 18px; max-height: 82vh; display: flex; flex-direction: column; box-shadow: 0 -10px 40px rgba(0,0,0,0.25); animation: smoothSlideUp 0.22s ease-out; }
-        .areas-sheet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #f1f3f5; }
-        .areas-sheet-header h3 { font-size: 1.05rem; font-weight: 900; color: var(--accent); display: flex; align-items: center; gap: 6px; }
-        .areas-close-btn { background: var(--bg); border: 1px solid var(--border-color); width: 30px; height: 30px; border-radius: 50%; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--main-text); }
-        .areas-search-input { width: 100%; padding: 12px 14px; background: #f8fafc; border: 1.5px solid var(--border-color); border-radius: 14px; font-size: 0.88rem; font-weight: 700; color: var(--main-text); margin-bottom: 12px; outline: none; }
-        .areas-search-input:focus { border-color: var(--accent); background: #ffffff; }
-        .areas-list-scroll { overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 8px; padding-left: 2px; max-height: 55vh; }
-        .area-item-card { background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.15s ease; }
-        .area-item-card:hover, .area-item-card:active { border-color: var(--accent); background: rgba(211, 47, 47, 0.04); transform: scale(0.99); }
-        .area-item-card.selected { border-color: var(--accent); background: rgba(211, 47, 47, 0.08); }
-        .area-item-name { font-size: 0.92rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 6px; }
-        .area-item-fee { background: rgba(211, 47, 47, 0.12); color: var(--accent); font-size: 0.8rem; font-weight: 900; padding: 4px 10px; border-radius: 20px; border: 1px solid rgba(211, 47, 47, 0.25); }
+        /* تصميم شيت مناطق التوصيل زي الصورة اللي بعتها */
+        .areas-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 3500; display: none; justify-content: center; align-items: flex-end; }
+        .areas-sheet { background: #ffffff; width: 100%; max-width: 500px; border-radius: 28px 28px 0 0; padding: 20px 18px 25px 18px; max-height: 85vh; display: flex; flex-direction: column; box-shadow: 0 -10px 40px rgba(0,0,0,0.25); animation: smoothSlideUp 0.22s ease-out; }
+        .areas-sheet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-bottom: 10px; }
+        .areas-sheet-header h3 { font-size: 1.1rem; font-weight: 900; color: var(--accent); display: flex; align-items: center; gap: 6px; }
+        .areas-close-btn { background: #f1f3f5; border: none; width: 32px; height: 32px; border-radius: 50%; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #333; }
+        
+        .areas-search-wrapper { position: relative; margin-bottom: 15px; }
+        .areas-search-input { width: 100%; padding: 14px 14px 14px 40px; background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; font-size: 0.9rem; font-weight: 700; color: var(--main-text); outline: none; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+        .areas-search-input:focus { border-color: var(--accent); }
+        .areas-search-icon { position: absolute; right: auto; left: 14px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 1.1rem; }
+
+        .areas-list-scroll { overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px; padding-left: 2px; max-height: 55vh; }
+        
+        /* كارت المنطقة زي الصورة */
+        .area-item-card { background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.15s ease; }
+        .area-item-card:hover, .area-item-card:active { border-color: var(--accent); background: rgba(211, 47, 47, 0.02); transform: scale(0.99); }
+        .area-item-card.selected { border-color: var(--accent); background: rgba(211, 47, 47, 0.05); }
+        
+        .area-item-name { font-size: 1rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+        .area-item-fee { background: #fff3e0; color: #e65100; font-size: 0.9rem; font-weight: 900; padding: 4px 12px; border-radius: 20px; border: 1px solid #ffe0b2; }
 
         .submit-btn { background: var(--accent); color: white; border: none; padding: 18px; border-radius: 18px; width: 100%; font-weight: 800; cursor: pointer; }
 
@@ -452,6 +395,19 @@
         .chat-input-bar { padding: 10px 14px; background: var(--white); border-top: 1px solid var(--border-color); display: flex; gap: 8px; align-items: center; }
         .chat-input-bar input { flex: 1; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg); color: var(--main-text); font-size: 0.88rem; outline: none; }
         .chat-send-btn { background: var(--accent); color: white; border: none; padding: 10px 16px; border-radius: 12px; font-weight: 800; cursor: pointer; }
+
+        /* مودال التقييم */
+        .rating-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 7000; display: none; justify-content: center; align-items: center; padding: 20px; }
+        .rating-card { background: var(--white); width: 100%; max-width: 380px; border-radius: 28px; padding: 30px 22px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.3); animation: smoothFadeIn 0.25s ease-out; display: flex; flex-direction: column; align-items: center; }
+        .rating-title { font-size: 1.3rem; font-weight: 900; color: var(--main-text); margin-bottom: 8px; }
+        .rating-sub { font-size: 0.9rem; color: var(--desc-text); font-weight: 600; margin-bottom: 20px; }
+        .stars-container { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-direction: row-reverse; }
+        .star-btn { font-size: 2.5rem; color: #e2e8f0; cursor: pointer; transition: 0.2s; }
+        .star-btn.active { color: #fbbf24; text-shadow: 0 0 10px rgba(251, 191, 36, 0.4); }
+        .rating-textarea { width: 100%; height: 80px; padding: 12px; border-radius: 14px; border: 1.5px solid var(--border-color); background: var(--bg); color: var(--main-text); font-size: 0.9rem; resize: none; margin-bottom: 15px; font-family: 'Cairo', sans-serif; outline: none; }
+        .rating-textarea:focus { border-color: var(--accent); }
+        .rating-submit-btn { background: var(--accent); color: white; border: none; width: 100%; padding: 15px; border-radius: 14px; font-weight: 900; font-size: 1rem; cursor: pointer; }
+        .rating-close-btn { background: transparent; color: var(--desc-text); border: none; width: 100%; padding: 10px; border-radius: 14px; font-weight: 700; font-size: 0.85rem; cursor: pointer; margin-top: 5px; }
     </style>
 </head>
 <body>
@@ -485,10 +441,10 @@
     <!-- زر تثبيت التطبيق -->
     <button class="install-pwa-floating" id="installPwaBtn" onclick="triggerUniversalInstall()">
         <span>📲</span>
-        <span>تثبيت تطبيق الزعيم 2</span>
+        <span>تثبيت التطبيق</span>
     </button>
 
-    <!-- شاشة الأصناف (مبسطة) -->
+    <!-- شاشة الأصناف -->
     <div id="appScreen">
         <header class="app-header">
             <button class="app-back-btn" onclick="goHome()" title="رجوع للقائمة">
@@ -521,6 +477,27 @@
                 </svg>
             </div>
             <div class="cart-toast-text">تمت الإضافة للسلة بنجاح!</div>
+        </div>
+    </div>
+
+    <!-- مودال التقييم -->
+    <div class="rating-modal" id="ratingModal">
+        <div class="rating-card">
+            <h2 class="rating-title">تقييم الأوردر</h2>
+            <p class="rating-sub">إيه رأيك في تجربة الأوردر رقم #<span id="ratingOrderIdText"></span>؟</p>
+            
+            <div class="stars-container" id="starsContainer">
+                <span class="star-btn" onclick="setRating(5)">★</span>
+                <span class="star-btn" onclick="setRating(4)">★</span>
+                <span class="star-btn" onclick="setRating(3)">★</span>
+                <span class="star-btn" onclick="setRating(2)">★</span>
+                <span class="star-btn" onclick="setRating(1)">★</span>
+            </div>
+            
+            <textarea class="rating-textarea" id="ratingFeedback" placeholder="قولنا أي حاجة عايز تحسنها أو تشكرنا عليها..."></textarea>
+            
+            <button class="rating-submit-btn" onclick="submitRating()">إرسال التقييم</button>
+            <button class="rating-close-btn" onclick="closeRatingModal()">تخطي</button>
         </div>
     </div>
 
@@ -558,22 +535,22 @@
         </div>
     </div>
 
-    <div class="quick-auth-modal" id="quickOrdersAuthModal" onclick="if(event.target==this) closeQuickOrdersAuthModal()">
-        <div class="admin-box">
-            <div class="admin-header">
-                <h3>📜 فتح سجل الطلبات</h3>
-                <button class="admin-close" onclick="closeQuickOrdersAuthModal()">✕</button>
+    <!-- شاشة اختيار منطقة التوصيل -->
+    <div class="areas-modal" id="areasModal" onclick="if(event.target==this) closeAreasSheet()">
+        <div class="areas-sheet">
+            <div class="areas-sheet-header">
+                <h3 id="areasModalTitle">📍 مناطق التوصيل</h3>
+                <button class="areas-close-btn" onclick="closeAreasSheet()">✕</button>
             </div>
-            <div class="pass-form">
-                <div style="background: rgba(211, 47, 47, 0.08); border: 1.5px solid var(--accent); border-radius: 14px; padding: 10px; margin-bottom: 15px; font-weight: 800; font-size: 0.9rem; text-align: center; color: var(--accent);">
-                    🔒 كلمة المرور مطلوبة لفتح سجل الطلبات:
-                </div>
-                <input type="password" id="quickOrdersPassInput" placeholder="أدخل كلمة المرور" onkeydown="if(event.key==='Enter') verifyQuickOrdersPassword()" autofocus>
-                <button onclick="verifyQuickOrdersPassword()">دخول السجل</button>
+            <div class="areas-search-wrapper">
+                <input type="text" class="areas-search-input" id="areaSearchField" placeholder="ابحث عن منطقتك..." oninput="filterDeliveryAreasList()">
+                <span class="areas-search-icon">🔍</span>
             </div>
+            <div class="areas-list-scroll" id="areasListContainer"></div>
         </div>
     </div>
 
+    <!-- لوحة التحكم -->
     <div class="admin-modal" id="adminModal" onclick="if(event.target==this) closeAdminPanel()">
         <div class="admin-box">
             <div class="admin-header">
@@ -620,21 +597,53 @@
                         <div class="card-subtitle">تعديل رقم استلام الأوردرات وأرقام الفوتر</div>
                     </div>
 
-                    <div class="admin-nav-card" onclick="openFloatingModal('passwordModal')">
+                    <div class="admin-nav-card" onclick="openFloatingModal('deliveryAreasAdminModal')">
                         <div class="card-badge-num gray">4</div>
-                        <div class="card-avatar-box green-bg">👨‍💼</div>
+                        <div class="card-avatar-box green-bg">🛵</div>
+                        <div class="card-title">مناطق التوصيل</div>
+                        <div class="card-subtitle">إضافة وحذف وتعديل أسعار التوصيل</div>
+                    </div>
+
+                    <div class="admin-nav-card" onclick="openFloatingModal('passwordModal')">
+                        <div class="card-badge-num gray">5</div>
+                        <div class="card-avatar-box purple-bg">👨‍💼</div>
                         <div class="card-title">تغيير كلمة المرور</div>
                         <div class="card-subtitle">حماية اللوحة وتغيير كلمة السر الخاصة بالإدارة</div>
                     </div>
 
                     <div class="admin-nav-card" onclick="openSupportWhatsApp()" style="grid-column: span 2;">
-                        <div class="card-badge-num gray">5</div>
-                        <div class="card-avatar-box purple-bg">🧑‍💻</div>
+                        <div class="card-badge-num gray">6</div>
+                        <div class="card-avatar-box blue-bg">🧑‍💻</div>
                         <div class="card-title">الدعم والمساعدة</div>
                         <div class="card-subtitle">تواصل مباشر مع الدعم الفني للمساعدة عبر الواتساب</div>
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- مودال إدارة مناطق التوصيل -->
+    <div class="floating-sub-modal" id="deliveryAreasAdminModal" onclick="if(event.target==this) closeFloatingModal('deliveryAreasAdminModal')">
+        <div class="floating-card-box">
+            <div class="floating-header">
+                <h4>🛵 إدارة مناطق التوصيل</h4>
+                <button class="admin-close" onclick="closeFloatingModal('deliveryAreasAdminModal')">✕</button>
+            </div>
+            
+            <div style="background: rgba(39, 174, 96, 0.08); border: 1.5px solid #27ae60; border-radius: 16px; padding: 12px; margin-bottom: 14px;">
+                <div class="admin-custom-input-group">
+                    <label>اسم المنطقة:</label>
+                    <input type="text" id="admin_new_area_name" placeholder="مثال: القومية">
+                </div>
+                <div class="admin-custom-input-group">
+                    <label>سعر التوصيل (ج.م):</label>
+                    <input type="number" id="admin_new_area_fee" placeholder="مثال: 15">
+                </div>
+                <button class="admin-save-btn" onclick="addNewDeliveryArea()">➕ إضافة منطقة جديدة</button>
+            </div>
+
+            <div style="font-weight: 900; margin-bottom: 10px; color: var(--accent);">المناطق الحالية:</div>
+            <div id="adminDeliveryAreasList" style="display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow-y: auto;"></div>
         </div>
     </div>
 
@@ -794,20 +803,9 @@
         </div>
     </div>
 
-    <div class="areas-modal" id="areasModal" onclick="if(event.target==this) closeAreasSheet()">
-        <div class="areas-sheet">
-            <div class="areas-sheet-header">
-                <h3 id="areasModalTitle">📍 اختر منطقة التوصيل</h3>
-                <button class="areas-close-btn" onclick="closeAreasSheet()">✕</button>
-            </div>
-            <input type="text" class="areas-search-input" id="areaSearchField" placeholder="🔍 ابحث عن منطقتك..." oninput="filterDeliveryAreasList()">
-            <div class="areas-list-scroll" id="areasListContainer"></div>
-        </div>
-    </div>
-
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, onSnapshot, addDoc, deleteDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, onSnapshot, addDoc, deleteDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
         const firebaseConfig = {
           apiKey: "AIzaSyAsD83-IoSB-kN3irFHvsKfbJ_nisiVpRA",
@@ -823,13 +821,12 @@
         const db = getFirestore(app);
 
         window.db = db;
-        window.firebaseModules = { doc, getDoc, setDoc, updateDoc, collection, onSnapshot, addDoc, deleteDoc, getDocs };
+        window.firebaseModules = { doc, getDoc, setDoc, updateDoc, collection, onSnapshot, addDoc, deleteDoc, getDocs, query, where };
         
         window.dispatchEvent(new Event('firebase-ready'));
     </script>
 
     <script>
-        // 1. تسجيل Service Worker
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js')
@@ -838,7 +835,6 @@
             });
         }
 
-        // 2. كود زر التثبيت
         function isRunningInsidePWA() {
             return (window.matchMedia('(display-mode: standalone)').matches) ||
                    (window.navigator.standalone === true) ||
@@ -847,12 +843,9 @@
 
         let deferredPrompt = null;
         const installBtn = document.getElementById('installPwaBtn');
-
-        // إخفاء الزرار افتراضياً
         if (installBtn) installBtn.style.display = 'none';
 
         function checkAndHandleInstallBtn() {
-            // لو التطبيق متثبت أو مفتوح كـ PWA، الزرار يختفي تماماً
             if (isRunningInsidePWA() || localStorage.getItem('app_installed_locally') === 'true') {
                 if (installBtn) installBtn.style.setProperty('display', 'none', 'important');
                 return true;
@@ -863,7 +856,6 @@
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredPrompt = e;
-            // الزرار يظهر بس لو التطبيق مش متثبت
             if (!checkAndHandleInstallBtn() && installBtn) {
                 installBtn.style.display = 'flex';
             }
@@ -877,28 +869,26 @@
                 deferredPrompt.userChoice.then((choiceResult) => {
                     if (choiceResult.outcome === 'accepted') {
                         localStorage.setItem('app_installed_locally', 'true');
-                        if (installBtn) installBtn.style.display = 'none'; // يختفي فور التثبيت
+                        if (installBtn) installBtn.style.display = 'none';
                     }
                     deferredPrompt = null;
                 });
             } else {
-                // لو المستخدم فتح من سفاري أو متصفح مش بيدعم beforeinstallprompt
-                alert("لتثبيت التطبيق على موبايلك:\n\n1. اضغط على الثلاث نقاط (⋮) في أعلى المتصفح.\n2. اختر (تثبيت التطبيق) أو (Add to Home screen).\n\n(في الآيفون: اضغط زر المشاركة ثم Add to Home Screen)");
+                alert("لتثبيت التطبيق على موبايلك:\n\n1. اضغط على الثلاث نقاط (⋮) في أعلى المتصفح.\n2. اختر (تثبيت التطبيق) أو (Add to Home screen).");
             }
         }
 
         window.addEventListener('appinstalled', () => {
             localStorage.setItem('app_installed_locally', 'true');
-            if (installBtn) installBtn.style.display = 'none'; // يختفي بمجرد التثبيت
+            if (installBtn) installBtn.style.display = 'none'; 
             deferredPrompt = null;
         });
 
         document.addEventListener('DOMContentLoaded', () => {
             checkAndHandleInstallBtn();
             updateDeliveryAreaOptions();
+            checkOrderRatings(); // تشغيل فحص التقييمات
         });
-
-        // ---------------- باقي كود التطبيق ---------------- //
 
         const IMAGES_PATH = "./images/"; 
         
@@ -931,11 +921,64 @@
 
         const specificImageCategories = ['فراخ الشواية', 'الوجبات', 'الفتات'];
 
-        const deliveryAreasMap = [
-            // { name: "اسم المنطقة", fee: 20 }
-        ];
-
+        let deliveryAreasMap = []; 
         let selectedDeliveryAreaObj = null;
+
+        function listenToDeliveryAreas() {
+            const { doc, onSnapshot } = window.firebaseModules;
+            const db = window.db;
+
+            onSnapshot(doc(db, "settings", "delivery_areas"), (docSnap) => {
+                if (docSnap.exists()) {
+                    deliveryAreasMap = docSnap.data().areas || [];
+                    // لو مفيش مناطق مضافة، نضيف الافتراضية
+                    if (deliveryAreasMap.length === 0) {
+                        setDefaultDeliveryAreas();
+                    }
+                } else {
+                    setDefaultDeliveryAreas();
+                }
+                renderAreasSheetList(''); // تحديث القائمة لو مفتوحة
+            });
+        }
+
+        async function setDefaultDeliveryAreas() {
+            const defaultAreas = [
+                { name: "ارض الجمعيه-الحداد-الكفر-السيما", fee: 10 },
+                { name: "القوميه-شهرمان-سنترال", fee: 10 },
+                { name: "الاعتماد-اول الأقصر-البصراوي", fee: 15 },
+                { name: "البوهي-الوحده-امبابه-دكي مطر", fee: 15 },
+                { name: "الأقصر بعد السكه-اخر البصراوي", fee: 20 },
+                { name: "الأقصر جامعه فلقل", fee: 25 },
+                { name: "السادات-عروه شمال-يمين-اخر القوميه", fee: 15 },
+                { name: "المسابك أولها", fee: 20 },
+                { name: "المسابك-فيلا مرجان", fee: 25 },
+                { name: "بشتيل-جامع حمزه", fee: 25 },
+                { name: "اول سهم-جزيرة محمد-ش الأربعين", fee: 30 },
+                { name: "الحرية", fee: 35 },
+                { name: "اول مجمع المدارس-الخلايفه", fee: 20 },
+                { name: "دايري الخلايفه", fee: 25 },
+                { name: "المعهد الديني", fee: 15 },
+                { name: "دايري المعهد-نفق السادات", fee: 20 },
+                { name: "ش 10-التل", fee: 20 },
+                { name: "دايري ش 10-اخر التل بعد واسامه", fee: 25 },
+                { name: "امتداد الوحده", fee: 15 },
+                { name: "نفق المنيرة", fee: 20 },
+                { name: "محكمه السودان-عزبه الصعايده", fee: 30 },
+                { name: "كيك كات", fee: 30 },
+                { name: "الزمالك", fee: 35 },
+                { name: "مزلقان لعيه-الكوم الاحمر", fee: 40 }
+            ];
+            try {
+                const { doc, setDoc } = window.firebaseModules;
+                const db = window.db;
+                await setDoc(doc(db, "settings", "delivery_areas"), { areas: defaultAreas });
+                deliveryAreasMap = defaultAreas;
+                renderAreasSheetList('');
+            } catch (e) {
+                console.error("Error setting default areas:", e);
+            }
+        }
 
         function updateDeliveryAreaOptions() {
             const areas = deliveryAreasMap || [];
@@ -984,23 +1027,22 @@
             }
 
             if (filtered.length === 0) {
-                container.innerHTML = `<p style="text-align:center; padding:30px 10px; color:var(--desc-text); font-weight:800;">لا توجد مناطق مضافة حالياً</p>`;
+                container.innerHTML = `<p style="text-align:center; padding:30px 10px; color:var(--desc-text); font-weight:800;">لا توجد منطقة مطابقة لبحثك</p>`;
                 return;
             }
 
             container.innerHTML = filtered.map(a => {
                 const isSelected = selectedDeliveryAreaObj && selectedDeliveryAreaObj.name === a.name;
                 const safeName = a.name.replace(/'/g, "\\'");
-                const feeText = a.isCustom ? 'يحدد مع المطعم' : `${a.fee} ج.م`;
-                const customBadgeStyle = a.isCustom ? 'background: rgba(33, 150, 243, 0.12); color: #0284c7; border-color: rgba(2, 132, 199, 0.3);' : '';
-
+                const feeText = `${a.fee} ج.م`;
+                
                 return `
-                <div class="area-item-card ${isSelected ? 'selected' : ''}" onclick="selectDeliveryArea('${safeName}', ${a.fee}, ${a.isCustom ? 'true' : 'false'})">
+                <div class="area-item-card ${isSelected ? 'selected' : ''}" onclick="selectDeliveryArea('${safeName}', ${a.fee})">
                     <span class="area-item-name">
-                        <span>${a.isCustom ? '📍' : '🛵'}</span>
+                        <span>🛵</span>
                         <span>${a.name}</span>
                     </span>
-                    <span class="area-item-fee" style="${customBadgeStyle}">${feeText}</span>
+                    <span class="area-item-fee">${feeText}</span>
                 </div>`;
             }).join('');
         }
@@ -1010,19 +1052,184 @@
             renderAreasSheetList(q);
         }
 
-        function selectDeliveryArea(name, fee, isCustom) {
-            selectedDeliveryAreaObj = { name: name, fee: fee, isCustom: !!isCustom };
+        function selectDeliveryArea(name, fee) {
+            selectedDeliveryAreaObj = { name: name, fee: fee, isCustom: false };
             
             const titleEl = document.getElementById('selectedAreaDisplayTitle');
             const subEl = document.getElementById('selectedAreaDisplaySub');
             if (titleEl) titleEl.innerText = `${name}`;
             if (subEl) {
-                subEl.innerText = isCustom ? "رسوم التوصيل: يحدد السعر مع المطعم" : `رسوم التوصيل: ${fee} ج.م`;
+                subEl.innerText = `رسوم التوصيل: ${fee} ج.م`;
             }
 
             closeAreasSheet();
             updateCart();
         }
+
+        // ---------------- إدارة مناطق التوصيل من لوحة التحكم ----------------
+
+        function openAdminDeliveryAreasModal() {
+            renderAdminDeliveryAreasList();
+            openFloatingModal('deliveryAreasAdminModal');
+        }
+
+        function renderAdminDeliveryAreasList() {
+            const container = document.getElementById('adminDeliveryAreasList');
+            if (!container) return;
+
+            if (deliveryAreasMap.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#888;">لا توجد مناطق مضافة.</p>';
+                return;
+            }
+
+            container.innerHTML = deliveryAreasMap.map((a, idx) => `
+                <div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; padding:10px 14px; border-radius:12px; border:1px solid #e2e8f0;">
+                    <span style="font-size:0.9rem; font-weight:700; color:#333;">${a.name}</span>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span style="font-size:0.85rem; font-weight:900; color:var(--accent);">${a.fee} ج.م</span>
+                        <button onclick="deleteDeliveryArea(${idx})" style="background:#fee2e2; color:#ef4444; border:none; width:28px; height:28px; border-radius:8px; cursor:pointer; font-weight:bold;">✕</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function addNewDeliveryArea() {
+            const nameInput = document.getElementById('admin_new_area_name');
+            const feeInput = document.getElementById('admin_new_area_fee');
+            const name = nameInput.value.trim();
+            const fee = parseFloat(feeInput.value);
+
+            if (!name || isNaN(fee)) {
+                return alert("يرجى إدخال اسم المنطقة والسعر بشكل صحيح.");
+            }
+
+            const newArea = { name: name, fee: fee };
+            const updatedAreas = [...deliveryAreasMap, newArea];
+
+            try {
+                const { doc, setDoc } = window.firebaseModules;
+                const db = window.db;
+                await setDoc(doc(db, "settings", "delivery_areas"), { areas: updatedAreas });
+                deliveryAreasMap = updatedAreas;
+                nameInput.value = '';
+                feeInput.value = '';
+                renderAdminDeliveryAreasList();
+                alert("✅ تم إضافة المنطقة بنجاح!");
+            } catch (error) {
+                alert("حدث خطأ أثناء الإضافة.");
+            }
+        }
+
+        async function deleteDeliveryArea(index) {
+            if (!confirm("هل أنت متأكد من حذف هذه المنطقة؟")) return;
+            
+            const updatedAreas = [...deliveryAreasMap];
+            updatedAreas.splice(index, 1);
+
+            try {
+                const { doc, setDoc } = window.firebaseModules;
+                const db = window.db;
+                await setDoc(doc(db, "settings", "delivery_areas"), { areas: updatedAreas });
+                deliveryAreasMap = updatedAreas;
+                renderAdminDeliveryAreasList();
+            } catch (error) {
+                alert("حدث خطأ أثناء الحذف.");
+            }
+        }
+
+        // ---------------- نظام التقييم ----------------
+
+        let currentRatingOrderId = null;
+        let selectedStars = 0;
+
+        function checkOrderRatings() {
+            setInterval(() => {
+                const keys = Object.keys(localStorage).filter(k => k.startsWith('pending_rating_'));
+                const now = Date.now();
+                
+                for (let key of keys) {
+                    const timePlaced = parseInt(localStorage.getItem(key));
+                    const orderId = key.replace('pending_rating_', '');
+                    
+                    if (now - timePlaced >= 60 * 60 * 1000) { // بعد ساعة
+                        if (!localStorage.getItem(`rated_${orderId}`)) {
+                            openRatingModal(orderId);
+                            break; // نظهر واحدة بس عشان منزعجش العميل
+                        } else {
+                            localStorage.removeItem(key); // ننضف اللوكال ستوراج
+                        }
+                    }
+                }
+            }, 60000); // يفحص كل دقيقة
+        }
+
+        function openRatingModal(orderId) {
+            currentRatingOrderId = orderId;
+            selectedStars = 0;
+            document.getElementById('ratingOrderIdText').innerText = orderId;
+            document.getElementById('ratingFeedback').value = '';
+            updateStarsUI();
+            document.getElementById('ratingModal').style.display = 'flex';
+        }
+
+        function closeRatingModal() {
+            if (currentRatingOrderId) {
+                localStorage.setItem(`rated_${currentRatingOrderId}`, 'skipped');
+                localStorage.removeItem(`pending_rating_${currentRatingOrderId}`);
+            }
+            document.getElementById('ratingModal').style.display = 'none';
+        }
+
+        function setRating(stars) {
+            selectedStars = stars;
+            updateStarsUI();
+        }
+
+        function updateStarsUI() {
+            const stars = document.querySelectorAll('.star-btn');
+            stars.forEach((star, index) => {
+                // الكود بيشغلهم من الشمال لليمين (5 لـ 1)
+                const starValue = 5 - index;
+                if (starValue <= selectedStars) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        async function submitRating() {
+            if (selectedStars === 0) {
+                return alert("يرجى اختيار عدد النجوم أولاً.");
+            }
+
+            const feedback = document.getElementById('ratingFeedback').value.trim();
+            const orderId = currentRatingOrderId;
+
+            try {
+                const { collection, addDoc } = window.firebaseModules;
+                const db = window.db;
+                
+                await addDoc(collection(db, "ratings"), {
+                    orderId: orderId,
+                    stars: selectedStars,
+                    feedback: feedback,
+                    timestamp: Date.now(),
+                    dateFormatted: new Date().toLocaleString('ar-EG')
+                });
+
+                localStorage.setItem(`rated_${orderId}`, 'true');
+                localStorage.removeItem(`pending_rating_${orderId}`);
+                
+                document.getElementById('ratingModal').style.display = 'none';
+                alert("شكراً لتقييمك! رأيك يهمنا جداً.");
+            } catch (e) {
+                console.error("Error submitting rating:", e);
+                alert("حدث خطأ أثناء إرسال التقييم. يرجى المحاولة لاحقاً.");
+            }
+        }
+
+        // ---------------- باقي الكود ----------------
 
         let menuData = [], cart = [];
         let currentTotal = 0; 
@@ -1108,13 +1315,20 @@
                     let descRaw = cols[3] ? cols[3].trim() : "";
                     let imageNameCol = cols[4] ? cols[4].trim() : "";
 
-                    const sizeMatch = descRaw.match(/\((\d+)\s*-\s*(\d+)\s*-\s*(\d+)\)/);
+                    // ✅ 1. تحسين سحب المقاسات (S-M-L) أو (كبير-وسط)
                     let sPrice = null, mPrice = null, lPrice = null;
-                    if (sizeMatch) {
-                        lPrice = sizeMatch[1];
-                        mPrice = sizeMatch[2];
-                        sPrice = sizeMatch[3];
-                        descRaw = descRaw.replace(sizeMatch[0], '').trim();
+                    let sizeMatch3 = descRaw.match(/\((\d+)\s*-\s*(\d+)\s*-\s*(\d+)\)/); // (110-95-80)
+                    let sizeMatch2 = descRaw.match(/\((?:كبير|L)?\s*:?\s*(\d+)\s*-\s*(?:وسط|M)?\s*:?\s*(\d+)\)/); // (كبير: 110 - وسط: 95) أو (110-95)
+
+                    if (sizeMatch3) {
+                        lPrice = sizeMatch3[1];
+                        mPrice = sizeMatch3[2];
+                        sPrice = sizeMatch3[3];
+                        descRaw = descRaw.replace(sizeMatch3[0], '').trim();
+                    } else if (sizeMatch2) {
+                        lPrice = sizeMatch2[1]; // كبير
+                        mPrice = sizeMatch2[2]; // وسط
+                        descRaw = descRaw.replace(sizeMatch2[0], '').trim();
                     }
 
                     const rumiMatch = descRaw.match(/رومي\s*[\|:]\s*(\d+)/);
@@ -1146,10 +1360,10 @@
 
                     let variants = [];
                     
-                    if (sPrice || mPrice || lPrice) {
-                        if (sPrice) variants.push({ size: 'S', price: sPrice });
-                        if (mPrice) variants.push({ size: 'M', price: mPrice });
-                        if (lPrice) variants.push({ size: 'L', price: lPrice });
+                    if (lPrice || mPrice || sPrice) {
+                        if (lPrice) variants.push({ size: 'كبير', price: lPrice });
+                        if (mPrice) variants.push({ size: 'وسط', price: mPrice });
+                        if (sPrice) variants.push({ size: 'صغير', price: sPrice });
                     } else {
                         if (rumiPrice && mozzPrice) {
                             variants.push({ size: 'عادي', price: priceNormal });
@@ -1280,7 +1494,9 @@
 
         function openCategory(cat) {
             currentActiveCategory = cat;
+            // تعديل حجم الخط ليكون أصغر قليلاً ويتناسب مع المساحة
             document.getElementById('currentCategoryTitle').innerText = cat;
+            document.getElementById('currentCategoryTitle').style.fontSize = '0.95rem';
             
             document.getElementById('homeScreen').style.display = 'none';
             document.getElementById('appScreen').style.display = 'block';
@@ -1421,6 +1637,7 @@
 
             listenToBranchMenuStatus();
             listenToContactsSettings();
+            listenToDeliveryAreas(); // تشغيل لسنر مناطق التوصيل
             listenToRealtimeMenu();
             autoSyncSheetInBackground();
             checkClientSavedOrder();
@@ -1627,7 +1844,7 @@
             setTimeout(() => {
                 document.getElementById('splash-screen').classList.add('splash-hidden');
                 document.getElementById('homeScreen').style.display = 'block';
-                checkAndHandleInstallBtn(); // تشييك أخير على زرار التثبيت
+                checkAndHandleInstallBtn();
             }, 4000);
         }
 
@@ -1807,7 +2024,7 @@
                     deliveryFee = parseFloat(selectedDeliveryAreaObj.fee) || 0;
                     if (feeRow) feeRow.style.display = 'flex';
                     if (feeAmountEl) {
-                        feeAmountEl.innerText = selectedDeliveryAreaObj.isCustom ? "يحدد مع المطعم" : `${deliveryFee} ج.م`;
+                        feeAmountEl.innerText = `${deliveryFee} ج.م`;
                     }
                 } else {
                     if (feeRow) feeRow.style.display = 'none';
@@ -1885,11 +2102,7 @@
             }).join('\n');
 
             if (selectedDeliveryAreaObj) {
-                if (selectedDeliveryAreaObj.isCustom) {
-                    orderDetailsStr += `\n📦 توصيل لمنطقة (${selectedAreaName}): يتم تحديد سعر التوصيل مع المطعم`;
-                } else if (deliveryFeeVal > 0) {
-                    orderDetailsStr += `\n📦 توصيل لمنطقة (${selectedAreaName}): ${deliveryFeeVal} ج.م`;
-                }
+                orderDetailsStr += `\n📦 توصيل لمنطقة (${selectedAreaName}): ${deliveryFeeVal} ج.م`;
             }
 
             const randomOrderId = Math.floor(1000 + Math.random() * 9000);
@@ -1898,6 +2111,7 @@
 
             localStorage.setItem('my_last_order_id', randomOrderId);
             localStorage.setItem('my_last_order_name', n);
+            localStorage.setItem(`pending_rating_${randomOrderId}`, Date.now().toString()); // تخزين وقت الطلب للتقييم
             checkClientSavedOrder();
 
             const fullAddressText = hasBranchAreas && selectedOrderType === 'delivery'
@@ -1937,7 +2151,7 @@
                 `------------------------------------\n` +
                 `🛒 *الأصناف المطلوبـة:*\n${orderDetailsStr}\n` +
                 `------------------------------------\n` +
-                `💰 *الإجمالي الكلي:* ${currentTotal} ج.م` + (selectedDeliveryAreaObj && selectedDeliveryAreaObj.isCustom ? ' (يضاف سعر التوصيل بالاتفاق مع المطعم)' : '')
+                `💰 *الإجمالي الكلي:* ${currentTotal} ج.م`
             );
 
             window.location.href = `https://wa.me/${purePhone}?text=${textMsg}`;
@@ -2016,6 +2230,9 @@
                 }
                 if (modalId === 'contactsModal') {
                     populateContactsAdminFields();
+                }
+                if (modalId === 'deliveryAreasAdminModal') {
+                    renderAdminDeliveryAreasList();
                 }
             }
         }
