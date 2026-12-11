@@ -215,7 +215,6 @@
         }
         .order-btn:active { transform: scale(0.94); }
         .order-btn:disabled { background: #888 !important; border-color: #888 !important; cursor: not-allowed; box-shadow: none !important; }
-        .order-btn.added { background: rgba(46, 125, 50, 0.15) !important; color: #2e7d32 !important; border: 1.5px solid #2e7d32 !important; box-shadow: 0 2px 10px rgba(46, 125, 50, 0.2) !important; pointer-events: none; }
         
         .fly-item { position: fixed; z-index: 9999; pointer-events: none; width: 30px; height: 30px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1); }
 
@@ -242,6 +241,33 @@
         .modal-content { background: var(--white); width: 100%; max-width: 500px; padding: 25px; border-radius: 30px 30px 0 0; max-height: 90vh; overflow-y: auto; color: var(--main-text); animation: smoothSlideUp 0.2s ease-out; }
         @keyframes smoothSlideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 
+        /* ✅ مودال إضافة الملاحظات */
+        .item-notes-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 3000;
+            display: none; justify-content: center; align-items: center; padding: 20px;
+        }
+        .item-notes-card {
+            background: var(--white); width: 100%; max-width: 380px; border-radius: 24px;
+            padding: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            animation: smoothFadeIn 0.3s ease;
+            display: flex; flex-direction: column;
+        }
+        .item-notes-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .item-notes-header h3 { font-size: 1.1rem; font-weight: 900; color: var(--accent); }
+        .item-notes-close { background: var(--bg); border: 1px solid var(--border-color); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center;}
+        .item-notes-body { display: flex; flex-direction: column; align-items: center; margin-bottom: 15px; }
+        .item-notes-body img { width: 100px; height: 100px; border-radius: 16px; object-fit: cover; margin-bottom: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .item-notes-body h4 { font-size: 1.1rem; font-weight: 800; margin-bottom: 5px; text-align: center;}
+        .item-notes-body .food-price { font-size: 1rem; margin-bottom: 10px; }
+        .item-notes-body textarea {
+            width: 100%; height: 80px; padding: 12px; border-radius: 14px; border: 1.5px solid var(--border-color);
+            background: var(--bg); color: var(--main-text); font-size: 0.9rem; resize: none; font-family: 'Cairo', sans-serif;
+        }
+        .item-notes-body textarea:focus { border-color: var(--accent); outline: none; }
+        .item-notes-add-btn { background: var(--accent); color: white; border: none; padding: 14px; border-radius: 14px; font-weight: 900; font-size: 1rem; cursor: pointer; box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3); }
+
+        /* رسالة إضافة السلة */
         .cart-toast-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); z-index: 9000; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.2s ease; }
         .cart-toast-modal.show { display: flex; opacity: 1; }
         .cart-toast-card { background: #ffffff; border-radius: 24px; padding: 30px 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 15px 40px rgba(0,0,0,0.2); transform: scale(0.9); transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
@@ -261,8 +287,20 @@
         .order-type-btn { flex: 1; border: none; background: transparent; padding: 12px; border-radius: 12px; font-weight: 800; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--desc-text); transition: all 0.2s ease; }
         .order-type-btn.active { background: var(--accent); color: white; box-shadow: 0 4px 12px rgba(211, 47, 47, 0.2); }
 
-        .user-fields input { background: var(--bg); border: 1.5px solid var(--border-color); padding: 16px; border-radius: 14px; width: 100%; margin-bottom: 10px; color: var(--main-text); text-align: right; outline: none; }
-        #uAddr { transition: all 0.2s ease; }
+        .user-fields input, .user-fields textarea { background: var(--bg); border: 1.5px solid var(--border-color); padding: 16px; border-radius: 14px; width: 100%; margin-bottom: 10px; color: var(--main-text); text-align: right; outline: none; font-family: 'Cairo', sans-serif; }
+        
+        /* ✅ تنسيق خانة العنوان بالتفصيل */
+        .detailed-address-wrapper {
+            display: none;
+            margin-bottom: 10px;
+        }
+        .detailed-address-wrapper label {
+            display: block; font-size: 0.85rem; font-weight: 800; color: var(--main-text); margin-bottom: 6px;
+        }
+        .detailed-address-wrapper textarea {
+            height: 70px; resize: none; margin-bottom: 0; border: 1.5px solid var(--border-color);
+        }
+        .detailed-address-wrapper textarea:focus { border-color: var(--accent); }
 
         .chic-area-picker-btn {
             width: 100%; background: #ffffff; border: 1.5px solid var(--border-color); padding: 14px 16px; border-radius: 14px;
@@ -277,7 +315,7 @@
         .chic-area-sub { font-size: 0.75rem; color: var(--desc-text); font-weight: 600; }
         .chic-area-arrow { font-size: 0.85rem; color: var(--accent); font-weight: 900; }
 
-        /* تصميم شيت مناطق التوصيل زي الصورة اللي بعتها */
+        /* تصميم شيت مناطق التوصيل */
         .areas-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 3500; display: none; justify-content: center; align-items: flex-end; }
         .areas-sheet { background: #ffffff; width: 100%; max-width: 500px; border-radius: 28px 28px 0 0; padding: 20px 18px 25px 18px; max-height: 85vh; display: flex; flex-direction: column; box-shadow: 0 -10px 40px rgba(0,0,0,0.25); animation: smoothSlideUp 0.22s ease-out; }
         .areas-sheet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-bottom: 10px; }
@@ -291,7 +329,6 @@
 
         .areas-list-scroll { overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px; padding-left: 2px; max-height: 55vh; }
         
-        /* كارت المنطقة زي الصورة */
         .area-item-card { background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.15s ease; }
         .area-item-card:hover, .area-item-card:active { border-color: var(--accent); background: rgba(211, 47, 47, 0.02); transform: scale(0.99); }
         .area-item-card.selected { border-color: var(--accent); background: rgba(211, 47, 47, 0.05); }
@@ -395,19 +432,6 @@
         .chat-input-bar { padding: 10px 14px; background: var(--white); border-top: 1px solid var(--border-color); display: flex; gap: 8px; align-items: center; }
         .chat-input-bar input { flex: 1; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg); color: var(--main-text); font-size: 0.88rem; outline: none; }
         .chat-send-btn { background: var(--accent); color: white; border: none; padding: 10px 16px; border-radius: 12px; font-weight: 800; cursor: pointer; }
-
-        /* مودال التقييم */
-        .rating-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 7000; display: none; justify-content: center; align-items: center; padding: 20px; }
-        .rating-card { background: var(--white); width: 100%; max-width: 380px; border-radius: 28px; padding: 30px 22px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.3); animation: smoothFadeIn 0.25s ease-out; display: flex; flex-direction: column; align-items: center; }
-        .rating-title { font-size: 1.3rem; font-weight: 900; color: var(--main-text); margin-bottom: 8px; }
-        .rating-sub { font-size: 0.9rem; color: var(--desc-text); font-weight: 600; margin-bottom: 20px; }
-        .stars-container { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-direction: row-reverse; }
-        .star-btn { font-size: 2.5rem; color: #e2e8f0; cursor: pointer; transition: 0.2s; }
-        .star-btn.active { color: #fbbf24; text-shadow: 0 0 10px rgba(251, 191, 36, 0.4); }
-        .rating-textarea { width: 100%; height: 80px; padding: 12px; border-radius: 14px; border: 1.5px solid var(--border-color); background: var(--bg); color: var(--main-text); font-size: 0.9rem; resize: none; margin-bottom: 15px; font-family: 'Cairo', sans-serif; outline: none; }
-        .rating-textarea:focus { border-color: var(--accent); }
-        .rating-submit-btn { background: var(--accent); color: white; border: none; width: 100%; padding: 15px; border-radius: 14px; font-weight: 900; font-size: 1rem; cursor: pointer; }
-        .rating-close-btn { background: transparent; color: var(--desc-text); border: none; width: 100%; padding: 10px; border-radius: 14px; font-weight: 700; font-size: 0.85rem; cursor: pointer; margin-top: 5px; }
     </style>
 </head>
 <body>
@@ -468,6 +492,23 @@
         <div id="menuList" class="menu-list"></div>
     </div>
 
+    <!-- ✅ مودال الملاحظات (إضافة صنف للسلة) -->
+    <div class="item-notes-modal" id="itemNotesModal">
+        <div class="item-notes-card">
+            <div class="item-notes-header">
+                <h3>تفاصيل الصنف</h3>
+                <button class="item-notes-close" onclick="closeItemNotesModal()">✕</button>
+            </div>
+            <div class="item-notes-body">
+                <img id="itemNotesImg" src="" alt="Item">
+                <h4 id="itemNotesName"></h4>
+                <span class="food-price" id="itemNotesPrice"></span>
+                <textarea id="itemNotesInput" placeholder="مثال: بدون مخلل، زيادة تومية، بصل زيادة..."></textarea>
+            </div>
+            <button class="item-notes-add-btn" onclick="confirmAddToCart()">أضف للسلة 🛒</button>
+        </div>
+    </div>
+
     <!-- رسالة إضافة السلة -->
     <div class="cart-toast-modal" id="cartToast">
         <div class="cart-toast-card">
@@ -477,27 +518,6 @@
                 </svg>
             </div>
             <div class="cart-toast-text">تمت الإضافة للسلة بنجاح!</div>
-        </div>
-    </div>
-
-    <!-- مودال التقييم -->
-    <div class="rating-modal" id="ratingModal">
-        <div class="rating-card">
-            <h2 class="rating-title">تقييم الأوردر</h2>
-            <p class="rating-sub">إيه رأيك في تجربة الأوردر رقم #<span id="ratingOrderIdText"></span>؟</p>
-            
-            <div class="stars-container" id="starsContainer">
-                <span class="star-btn" onclick="setRating(5)">★</span>
-                <span class="star-btn" onclick="setRating(4)">★</span>
-                <span class="star-btn" onclick="setRating(3)">★</span>
-                <span class="star-btn" onclick="setRating(2)">★</span>
-                <span class="star-btn" onclick="setRating(1)">★</span>
-            </div>
-            
-            <textarea class="rating-textarea" id="ratingFeedback" placeholder="قولنا أي حاجة عايز تحسنها أو تشكرنا عليها..."></textarea>
-            
-            <button class="rating-submit-btn" onclick="submitRating()">إرسال التقييم</button>
-            <button class="rating-close-btn" onclick="closeRatingModal()">تخطي</button>
         </div>
     </div>
 
@@ -797,7 +817,11 @@
                     </div>
                 </div>
 
-                <input type="text" id="uAddr" placeholder="العنوان بالتفصيل (اسم الشارع - العمارة - رقم الشقة)">
+                <!-- ✅ خانة العنوان بالتفصيل -->
+                <div class="detailed-address-wrapper" id="detailedAddressWrapper">
+                    <label>📍 العنوان بالتفصيل (شارع - عمارة - شقة):</label>
+                    <textarea id="uAddr" placeholder="مثال: شارع القومية، عمارة 5، الدور الثاني، شقة 12..."></textarea>
+                </div>
             </div>
             <button class="submit-btn" onclick="sendToWA()">تأكيد الطلب عبر واتساب</button>
         </div>
@@ -887,7 +911,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             checkAndHandleInstallBtn();
             updateDeliveryAreaOptions();
-            checkOrderRatings(); // تشغيل فحص التقييمات
+            setOrderType('delivery'); // تعيين النوع الافتراضي لضبط العناصر
         });
 
         const IMAGES_PATH = "./images/"; 
@@ -931,14 +955,13 @@
             onSnapshot(doc(db, "settings", "delivery_areas"), (docSnap) => {
                 if (docSnap.exists()) {
                     deliveryAreasMap = docSnap.data().areas || [];
-                    // لو مفيش مناطق مضافة، نضيف الافتراضية
                     if (deliveryAreasMap.length === 0) {
                         setDefaultDeliveryAreas();
                     }
                 } else {
                     setDefaultDeliveryAreas();
                 }
-                renderAreasSheetList(''); // تحديث القائمة لو مفتوحة
+                renderAreasSheetList(''); 
             });
         }
 
@@ -1137,98 +1160,6 @@
             }
         }
 
-        // ---------------- نظام التقييم ----------------
-
-        let currentRatingOrderId = null;
-        let selectedStars = 0;
-
-        function checkOrderRatings() {
-            setInterval(() => {
-                const keys = Object.keys(localStorage).filter(k => k.startsWith('pending_rating_'));
-                const now = Date.now();
-                
-                for (let key of keys) {
-                    const timePlaced = parseInt(localStorage.getItem(key));
-                    const orderId = key.replace('pending_rating_', '');
-                    
-                    if (now - timePlaced >= 60 * 60 * 1000) { // بعد ساعة
-                        if (!localStorage.getItem(`rated_${orderId}`)) {
-                            openRatingModal(orderId);
-                            break; // نظهر واحدة بس عشان منزعجش العميل
-                        } else {
-                            localStorage.removeItem(key); // ننضف اللوكال ستوراج
-                        }
-                    }
-                }
-            }, 60000); // يفحص كل دقيقة
-        }
-
-        function openRatingModal(orderId) {
-            currentRatingOrderId = orderId;
-            selectedStars = 0;
-            document.getElementById('ratingOrderIdText').innerText = orderId;
-            document.getElementById('ratingFeedback').value = '';
-            updateStarsUI();
-            document.getElementById('ratingModal').style.display = 'flex';
-        }
-
-        function closeRatingModal() {
-            if (currentRatingOrderId) {
-                localStorage.setItem(`rated_${currentRatingOrderId}`, 'skipped');
-                localStorage.removeItem(`pending_rating_${currentRatingOrderId}`);
-            }
-            document.getElementById('ratingModal').style.display = 'none';
-        }
-
-        function setRating(stars) {
-            selectedStars = stars;
-            updateStarsUI();
-        }
-
-        function updateStarsUI() {
-            const stars = document.querySelectorAll('.star-btn');
-            stars.forEach((star, index) => {
-                // الكود بيشغلهم من الشمال لليمين (5 لـ 1)
-                const starValue = 5 - index;
-                if (starValue <= selectedStars) {
-                    star.classList.add('active');
-                } else {
-                    star.classList.remove('active');
-                }
-            });
-        }
-
-        async function submitRating() {
-            if (selectedStars === 0) {
-                return alert("يرجى اختيار عدد النجوم أولاً.");
-            }
-
-            const feedback = document.getElementById('ratingFeedback').value.trim();
-            const orderId = currentRatingOrderId;
-
-            try {
-                const { collection, addDoc } = window.firebaseModules;
-                const db = window.db;
-                
-                await addDoc(collection(db, "ratings"), {
-                    orderId: orderId,
-                    stars: selectedStars,
-                    feedback: feedback,
-                    timestamp: Date.now(),
-                    dateFormatted: new Date().toLocaleString('ar-EG')
-                });
-
-                localStorage.setItem(`rated_${orderId}`, 'true');
-                localStorage.removeItem(`pending_rating_${orderId}`);
-                
-                document.getElementById('ratingModal').style.display = 'none';
-                alert("شكراً لتقييمك! رأيك يهمنا جداً.");
-            } catch (e) {
-                console.error("Error submitting rating:", e);
-                alert("حدث خطأ أثناء إرسال التقييم. يرجى المحاولة لاحقاً.");
-            }
-        }
-
         // ---------------- باقي الكود ----------------
 
         let menuData = [], cart = [];
@@ -1242,6 +1173,8 @@
         let currentChatUserType = 'admin'; 
         let chatUnsubscribe = null;
         let clientChatListenerUnsub = null;
+        
+        let pendingItemToAdd = null; // متغير لحفظ بيانات الصنف قبل الإضافة
 
         let singleBranchData = { 
             id: 'elzaem_2', 
@@ -1315,10 +1248,9 @@
                     let descRaw = cols[3] ? cols[3].trim() : "";
                     let imageNameCol = cols[4] ? cols[4].trim() : "";
 
-                    // ✅ 1. تحسين سحب المقاسات (S-M-L) أو (كبير-وسط)
                     let sPrice = null, mPrice = null, lPrice = null;
-                    let sizeMatch3 = descRaw.match(/\((\d+)\s*-\s*(\d+)\s*-\s*(\d+)\)/); // (110-95-80)
-                    let sizeMatch2 = descRaw.match(/\((?:كبير|L)?\s*:?\s*(\d+)\s*-\s*(?:وسط|M)?\s*:?\s*(\d+)\)/); // (كبير: 110 - وسط: 95) أو (110-95)
+                    let sizeMatch3 = descRaw.match(/\((\d+)\s*-\s*(\d+)\s*-\s*(\d+)\)/);
+                    let sizeMatch2 = descRaw.match(/\((?:كبير|L)?\s*:?\s*(\d+)\s*-\s*(?:وسط|M)?\s*:?\s*(\d+)\)/);
 
                     if (sizeMatch3) {
                         lPrice = sizeMatch3[1];
@@ -1326,8 +1258,8 @@
                         sPrice = sizeMatch3[3];
                         descRaw = descRaw.replace(sizeMatch3[0], '').trim();
                     } else if (sizeMatch2) {
-                        lPrice = sizeMatch2[1]; // كبير
-                        mPrice = sizeMatch2[2]; // وسط
+                        lPrice = sizeMatch2[1];
+                        mPrice = sizeMatch2[2];
                         descRaw = descRaw.replace(sizeMatch2[0], '').trim();
                     }
 
@@ -1494,7 +1426,6 @@
 
         function openCategory(cat) {
             currentActiveCategory = cat;
-            // تعديل حجم الخط ليكون أصغر قليلاً ويتناسب مع المساحة
             document.getElementById('currentCategoryTitle').innerText = cat;
             document.getElementById('currentCategoryTitle').style.fontSize = '0.95rem';
             
@@ -1637,7 +1568,7 @@
 
             listenToBranchMenuStatus();
             listenToContactsSettings();
-            listenToDeliveryAreas(); // تشغيل لسنر مناطق التوصيل
+            listenToDeliveryAreas(); 
             listenToRealtimeMenu();
             autoSyncSheetInBackground();
             checkClientSavedOrder();
@@ -1937,6 +1868,7 @@
             card.dataset.currentPrice = price;
         }
 
+        // ✅ فتح مودال الملاحظات
         function orderCardItem(e, btn, cardId, baseName, img) {
             const card = document.getElementById(cardId);
             if (!card) return;
@@ -1948,32 +1880,52 @@
             let finalName = baseName;
             if (currentSize) finalName = `${baseName} (${currentSize})`;
 
-            addToCart(e, btn, finalName, img, currentPrice, category);
+            // تخزين بيانات الصنف مؤقتاً
+            pendingItemToAdd = { 
+                name: finalName, 
+                img: img, 
+                price: currentPrice, 
+                category: category,
+                event: e 
+            };
+            
+            // تجهيز المودال
+            document.getElementById('itemNotesImg').src = img;
+            document.getElementById('itemNotesName').innerText = finalName;
+            document.getElementById('itemNotesPrice').innerText = `${currentPrice} ج.م`;
+            document.getElementById('itemNotesInput').value = ''; // تصفير الملاحظات
+            
+            // إظهار المودال
+            document.getElementById('itemNotesModal').style.display = 'flex';
         }
 
-        function showCartToast() {
-            const toast = document.getElementById('cartToast');
-            if (!toast) return;
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 1500);
+        function closeItemNotesModal() {
+            document.getElementById('itemNotesModal').style.display = 'none';
+            pendingItemToAdd = null;
         }
 
-        function addToCart(e, btn, name, img, price, category) {
-            let numericPrice = parseFloat(price) || 0;
+        // ✅ تأكيد الإضافة للسلة بعد كتابة الملاحظات
+        function confirmAddToCart() {
+            if (!pendingItemToAdd) return;
+            const notes = document.getElementById('itemNotesInput').value.trim();
             
-            cart.push({name: name, price: numericPrice, displayPrice: price, img: img, category: category || ''});
+            let numericPrice = parseFloat(pendingItemToAdd.price) || 0;
             
+            // إضافة للسلة مع الملاحظات
+            cart.push({
+                name: pendingItemToAdd.name, 
+                price: numericPrice, 
+                displayPrice: pendingItemToAdd.price, 
+                img: pendingItemToAdd.img, 
+                category: pendingItemToAdd.category || '',
+                notes: notes
+            });
+            
+            // إظهار رسالة النجاح
             showCartToast();
 
-            btn.innerHTML = '✓ تم الطلب'; 
-            btn.classList.add('added');
-            setTimeout(() => { 
-                btn.innerHTML = 'اطلب الان'; 
-                btn.classList.remove('added'); 
-            }, 2000);
-            
+            // أنيميشن الطيران
+            const e = pendingItemToAdd.event;
             const fly = document.createElement('div'); fly.className = 'fly-item'; fly.innerHTML = '🍕'; 
             const clickX = e && e.clientX ? e.clientX : window.innerWidth / 2;
             const clickY = e && e.clientY ? e.clientY : window.innerHeight / 2;
@@ -1996,6 +1948,19 @@
                 cartBtn.classList.add('shake'); 
                 setTimeout(() => cartBtn.classList.remove('shake'), 500); 
             }, 700);
+            
+            // إغلاق المودال
+            document.getElementById('itemNotesModal').style.display = 'none';
+            pendingItemToAdd = null;
+        }
+
+        function showCartToast() {
+            const toast = document.getElementById('cartToast');
+            if (!toast) return;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 1500);
         }
 
         function updateCart() {
@@ -2007,7 +1972,8 @@
             document.getElementById('cartItemsList').innerHTML = cart.map((item, idx) => {
                 itemsSubtotal += item.price;
                 let priceText = `${item.price} ج.م`;
-                return `<div class="cart-item-card"><img src="${item.img}" class="cart-item-img" alt="${item.name}" onerror="this.src='${IMAGES_PATH}default.jpg'"><div class="cart-item-info"><span class="cart-item-name">${item.name}</span><span class="cart-item-price">${priceText}</span></div><span class="remove-btn" onclick="removeFromCart(${idx})">حذف</span></div>`;
+                let notesHtml = item.notes ? `<span style="font-size:0.75rem; color:var(--desc-text); display:block; margin-top:2px;">📝 ${item.notes}</span>` : '';
+                return `<div class="cart-item-card"><img src="${item.img}" class="cart-item-img" alt="${item.name}" onerror="this.src='${IMAGES_PATH}default.jpg'"><div class="cart-item-info"><span class="cart-item-name">${item.name}</span>${notesHtml}<span class="cart-item-price">${priceText}</span></div><span class="remove-btn" onclick="removeFromCart(${idx})">حذف</span></div>`;
             }).join('');
 
             let deliveryFee = 0;
@@ -2047,18 +2013,18 @@
             selectedOrderType = type;
             const deliveryBtn = document.getElementById('deliveryBtn');
             const takeawayBtn = document.getElementById('takeawayBtn');
-            const addrInput = document.getElementById('uAddr');
+            const addressWrapper = document.getElementById('detailedAddressWrapper');
             const areaBox = document.getElementById('branchDeliveryAreaBox');
 
             if (type === 'delivery') {
                 deliveryBtn.classList.add('active');
                 takeawayBtn.classList.remove('active');
-                addrInput.style.display = 'block';
+                if (addressWrapper) addressWrapper.style.display = 'block';
                 if (areaBox) areaBox.style.display = 'block';
             } else {
                 takeawayBtn.classList.add('active');
                 deliveryBtn.classList.remove('active');
-                addrInput.style.display = 'none';
+                if (addressWrapper) addressWrapper.style.display = 'none';
                 if (areaBox) areaBox.style.display = 'none';
             }
             updateCart();
@@ -2088,17 +2054,19 @@
                     }
                     selectedAreaName = selectedDeliveryAreaObj.name;
                     deliveryFeeVal = selectedDeliveryAreaObj.fee || 0;
-                } else {
-                    if (!a) {
-                        return alert("يرجى إدخال عنوان التوصيل بالتفصيل");
-                    }
+                } 
+                if (!a) {
+                    return alert("يرجى إدخال العنوان بالتفصيل للدليفري");
                 }
             }
 
             const typeLabel = selectedOrderType === 'delivery' ? 'دليفري' : 'تيك اواي';
             
+            // ✅ إضافة الملاحظات في رسالة الواتساب
             let orderDetailsStr = cart.map((i, index) => {
-                return `${index + 1}. ${i.name} [${i.category}] - (${i.price} ج.م)`;
+                let itemStr = `${index + 1}. ${i.name} [${i.category}] - (${i.price} ج.م)`;
+                if (i.notes) itemStr += `\n   └ 📝 ملاحظات: ${i.notes}`;
+                return itemStr;
             }).join('\n');
 
             if (selectedDeliveryAreaObj) {
@@ -2111,11 +2079,10 @@
 
             localStorage.setItem('my_last_order_id', randomOrderId);
             localStorage.setItem('my_last_order_name', n);
-            localStorage.setItem(`pending_rating_${randomOrderId}`, Date.now().toString()); // تخزين وقت الطلب للتقييم
             checkClientSavedOrder();
 
             const fullAddressText = hasBranchAreas && selectedOrderType === 'delivery'
-                ? `المنطقة: ${selectedAreaName} - تفاصيل: ${a || 'لا يوجد'}`
+                ? `المنطقة: ${selectedAreaName} - تفاصيل: ${a}`
                 : (selectedOrderType === 'delivery' ? a : 'استلام من التيك اواي');
 
             try {
@@ -2182,40 +2149,6 @@
 
         function closeAdminPanel() {
             document.getElementById('adminModal').style.display = 'none';
-        }
-
-        function openOrdersLogDirectly() {
-            document.getElementById('quickOrdersPassInput').value = '';
-            document.getElementById('quickOrdersAuthModal').style.display = 'flex';
-        }
-
-        function closeQuickOrdersAuthModal() {
-            document.getElementById('quickOrdersAuthModal').style.display = 'none';
-        }
-
-        function verifyQuickOrdersPassword() {
-            const pass = document.getElementById('quickOrdersPassInput').value.trim();
-            if (!pass) return alert("يرجى إدخال كلمة المرور");
-
-            if (pass === "1234") {
-                let authCount = parseInt(localStorage.getItem('cashier_auth_count') || '0');
-                authCount += 1;
-                localStorage.setItem('cashier_auth_count', authCount);
-
-                if (authCount >= 5) {
-                    localStorage.setItem('is_cashier_device', 'true');
-                }
-
-                if ('Notification' in window && Notification.permission !== 'granted') {
-                    Notification.requestPermission();
-                }
-
-                closeQuickOrdersAuthModal();
-                setupBranchChatNotifications();
-                openFloatingModal('logsModal');
-            } else {
-                alert("كلمة المرور غير صحيحة!");
-            }
         }
 
         function openFloatingModal(modalId) {
